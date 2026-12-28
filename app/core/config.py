@@ -3,8 +3,8 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-print("CONFIG FILE:", __file__)
-print("DATABASE FOUND:", bool(os.getenv("database_url")))
+
+
 @dataclass(frozen=True)
 class Settings:
     """Класс для хранения настроек приложения."""
@@ -16,4 +16,4 @@ def get_settings() -> Settings:
     return Settings(
         database_url=os.getenv("database_url"),
         cors_originals=os.getenv("cors_originals").split(",") if os.getenv("cors_originals") else [],
-    )
+    ) 
